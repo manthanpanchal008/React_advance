@@ -1,0 +1,48 @@
+Q1: What is React Router? How does it handle routing in SPAs?
+
+What is React Router?
+React Router is a library used in React to handle navigation between different components/pages without reloading the page.
+It enables client-side routing, meaning routing is handled in the browser instead of requesting a new page from the server.
+
+How it works in Single Page Applications (SPA):
+
+In a traditional website:
+Each URL change → new request to server → full page reload
+
+In React (SPA):
+URL changes → React Router intercepts request
+Only required component is rendered
+No full page reload
+
+Key Points:
+Faster navigation
+Better user experience
+Works using browser history API
+Keeps app as a single HTML page
+
+
+Q2: Difference between BrowserRouter, Route, Link, and Switch
+
+1. BrowserRouter
+Main wrapper for routing
+Uses HTML5 history API
+Wraps entire app
+<BrowserRouter>
+  <App />
+</BrowserRouter>
+
+2. Route
+Defines which component to show for a specific path
+<Route path="/home" element={<Home />} />
+
+3. Link
+Used for navigation (instead of <a> tag)
+Prevents page reload
+<Link to="/about">Go to About</Link>
+
+4. Switch (Old) / Routes (New)
+Switch was used in React Router v5
+Now replaced by Routes in v6
+<Routes>
+  <Route path="/" element={<Home />} />
+</Routes>

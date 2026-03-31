@@ -1,0 +1,110 @@
+Q1: What are React Hooks? How do useState() and useEffect() work?
+What are Hooks?
+
+Hooks are special functions in React that allow you to use state and lifecycle features inside functional components (without using class components).
+They were introduced in React 16.8.
+
+useState()
+useState is used to manage state in functional components.
+
+Syntax:
+const [state, setState] = useState(initialValue);
+
+How it works:
+
+state → current value
+setState → function to update value
+When state updates → component re-renders
+
+Example:
+const [count, setCount] = useState(0);
+
+
+useEffect()
+useEffect is used to perform side effects like:
+
+API calls
+DOM updates
+Timers
+
+Syntax:
+useEffect(() => {
+  // side effect
+}, [dependencies]);
+
+How it works:
+
+Runs after render
+Dependency array controls execution:
+[] → runs once (like componentDidMount)
+[value] → runs when value changes
+no array → runs every render   
+
+
+Q2: Problems Hooks solved
+
+Before hooks:
+Code reuse was difficult
+Class components were complex
+Lifecycle methods were confusing
+Logic was scattered
+ 
+Hooks solved:
+No need for class components
+Better code reuse (custom hooks)
+Cleaner and simpler code
+Separation of logic
+
+Hooks made React more functional and readable
+
+Q3: What is useReducer?
+useReducer is an alternative to useState for managing complex state logic.
+
+It works like Redux:
+Uses a reducer function
+Handles state changes via actions
+
+Syntax:
+const [state, dispatch] = useReducer(reducer, initialState);
+
+Example:
+function reducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 };
+    case "decrement":
+      return { count: state.count - 1 };
+    default:
+      return state;
+  }
+}
+
+
+Q4: Purpose of useCallback & useMemo
+useCallback
+Memoizes a function
+Prevents function recreation on every render
+useMemo
+Memoizes a value (result of computation)
+Avoids expensive recalculations
+
+
+Q5: Difference between useCallback & useMemo
+useCallback	        useMemo
+Returns function	Returns value
+Used for functions	Used for computed values
+Optimizes handlers	Optimizes calculations
+
+
+Q6: What is useRef?
+
+useRef is used to:
+Access DOM elements directly
+Store values without re-rendering
+
+Syntax:
+const ref = useRef(initialValue);
+
+Example:
+const inputRef = useRef();
+<input ref={inputRef} />
